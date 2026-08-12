@@ -12,4 +12,8 @@ def test_happy_path():
 
 def test_injection_attempt():
     result = city_kpi("Mumbai' OR 1=1 --")
-    assert result[0] == 0  # Should return 0 customers (injection blocked)
+    assert result is None  # Should return None (injection blocked by allowlist)
+
+def test_unknown_city():
+    result = city_kpi("UnknownCity")
+    assert result is None  # Should return None (city not in allowlist)
